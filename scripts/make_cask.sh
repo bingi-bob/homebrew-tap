@@ -8,7 +8,8 @@
 set -euo pipefail
 VERSION="$1"
 SHA="$2"
-URL="${3:-https://github.com/bingi-bob/homebrew-tap/releases/download/v#{version}/QuickVOD.dmg}"
+DEFAULT_URL='https://github.com/bingi-bob/homebrew-tap/releases/download/v#{version}/QuickVOD.dmg'
+URL="${3:-$DEFAULT_URL}"
 TOKEN="${4:-quickvod}"
 
 cat <<RUBY
