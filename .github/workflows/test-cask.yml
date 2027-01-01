@@ -1,6 +1,8 @@
 name: Cask 검증
+# 릴리스를 게시하면 태그와 main 브랜치가 함께 푸시된다. 검증이 두 번 실행되지 않도록 main 브랜치의 푸시에만 실행한다.
 on:
   push:
+    branches: [main]
     paths: ["scripts/**", "Casks/**", ".github/workflows/test-cask.yml"]
   workflow_dispatch:
 
@@ -28,7 +30,8 @@ jobs:
           cat "$TAP/Casks/quickvod-test.rb"
           brew install --cask bingi-bob/tap/quickvod-test
           test -x /Applications/QuickVOD.app/Contents/MacOS/QuickVOD
-          if xattr -r /Applications/QuickVOD.app | grep -q com.apple.quarantine; then
+          ATTRS=$(xattr -r /Applications/QuickVOD.app 2>/dev/null || true)
+          if grep -q com.apple.quarantine <<<"$ATTRS"; then
             echo "격리 속성이 남아 있습니다."; exit 1
           fi
           echo "격리 속성 없음: 설치 검증 성공"
@@ -46,7 +49,8 @@ jobs:
         run: |
           [ -f Casks/quickvod.rb ] || { echo "게시된 Cask가 아직 없습니다."; exit 0; }
           brew install --cask bingi-bob/tap/quickvod
-          if xattr -r /Applications/QuickVOD.app | grep -q com.apple.quarantine; then
+          ATTRS=$(xattr -r /Applications/QuickVOD.app 2>/dev/null || true)
+          if grep -q com.apple.quarantine <<<"$ATTRS"; then
             echo "격리 속성이 남아 있습니다."; exit 1
           fi
           env -i HOME="$HOME" PATH="/usr/bin:/bin" TMPDIR="$TMPDIR" \
