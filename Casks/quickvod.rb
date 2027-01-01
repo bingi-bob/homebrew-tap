@@ -1,6 +1,6 @@
 cask "quickvod" do
-  version "0.1.9"
-  sha256 "ce4d0205d71aa6f9a42030679be6268b38de374e74e63ff3900f5714f5feb0b8"
+  version "0.1.10"
+  sha256 "bce4e68d8c62d01df00d0d31783d2cd775023392245547095bb633c202ed939f"
 
   url "https://github.com/bingi-bob/homebrew-tap/releases/download/v#{version}/QuickVOD.dmg"
   name "QuickVOD"
